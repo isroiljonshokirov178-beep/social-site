@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOCIAL RANK - Privacy Policy</title>
+<style>
+body{margin:0;background:#0a0618;color:#e8e6f5;font-family:Arial,sans-serif;line-height:1.6}
+.w{max-width:720px;margin:0 auto;padding:24px 18px}
+h1{color:#FFD700;font-size:26px}
+h2{color:#C4B5FD;font-size:18px;margin-top:26px}
+p{margin:6px 0}
+.l{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.l button{background:#1d1840;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px}
+.l button.on{background:#FFD700;color:#000;font-weight:bold}
+a{color:#FFD700}
+</style></head><body><div class="w">
+<div class="l" id="l"></div>
+<h1 id="t"></h1><div id="c"></div>
+<p style="margin-top:30px"><a href="delete-account.html">Delete account / Akkauntni o'chirish</a></p>
+</div>
+<script>
+var T = {"en": {"title": "Privacy Policy", "s": [["Data we collect", "Email address, the social media usernames you enter, your country, and your rank points (coins)."], ["How we use it", "To show rankings, your position and your country ranking. We do not sell your data."], ["Storage", "Data is stored in Google Firebase (Authentication and Firestore)."], ["Public data", "Your social media usernames, country and points are visible to other users in rankings. Your email is not shown."], ["Delete your data", "You can delete your account and all your data at any time in Profile > Delete account."], ["Contact", "socialrank.support@gmail.com"]]}, "ru": {"title": "Политика конфиденциальности", "s": [["Какие данные мы собираем", "Адрес электронной почты, введённые вами имена пользователей в соцсетях, страна и баллы рейтинга (coins)."], ["Как мы используем", "Для показа рейтингов, вашего места и рейтинга по стране. Мы не продаём ваши данные."], ["Хранение", "Данные хранятся в Google Firebase (Authentication и Firestore)."], ["Публичные данные", "Ваши имена в соцсетях, страна и баллы видны другим пользователям в рейтинге. Email не показывается."], ["Удаление данных", "Вы можете в любое время удалить аккаунт и все данные: Профиль > Удалить аккаунт."], ["Контакт", "socialrank.support@gmail.com"]]}, "uz": {"title": "Maxfiylik siyosati", "s": [["Qanday ma'lumot yig'amiz", "Email manzil, siz kiritgan ijtimoiy tarmoq username'lari, davlat va reyting ballari (coins)."], ["Qanday foydalanamiz", "Reytinglarni, sizning o'rningizni va davlat reytingini ko'rsatish uchun. Ma'lumotlaringizni sotmaymiz."], ["Saqlash", "Ma'lumotlar Google Firebase (Authentication va Firestore) da saqlanadi."], ["Ochiq ma'lumotlar", "Username'lar, davlat va ballaringiz reytingda boshqa foydalanuvchilarga ko'rinadi. Email ko'rsatilmaydi."], ["Ma'lumotni o'chirish", "Akkaunt va barcha ma'lumotni istalgan vaqtda o'chirishingiz mumkin: Profil > Akkauntni o'chirish."], ["Aloqa", "socialrank.support@gmail.com"]]}, "ar": {"title": "سياسة الخصوصية", "s": [["البيانات التي نجمعها", "البريد الإلكتروني وأسماء المستخدمين في وسائل التواصل التي تدخلها والدولة ونقاط الترتيب."], ["كيف نستخدمها", "لعرض الترتيب ومركزك وترتيب دولتك. لا نبيع بياناتك."], ["التخزين", "تُخزَّن البيانات في Google Firebase."], ["البيانات العامة", "تظهر أسماء المستخدمين والدولة والنقاط للمستخدمين الآخرين في الترتيب. لا يظهر بريدك."], ["حذف البيانات", "يمكنك حذف حسابك وكل بياناتك في أي وقت: الملف الشخصي > حذف الحساب."], ["التواصل", "socialrank.support@gmail.com"]]}, "tr": {"title": "Gizlilik Politikası", "s": [["Topladığımız veriler", "E-posta adresi, girdiğiniz sosyal medya kullanıcı adları, ülke ve sıralama puanları (coins)."], ["Nasıl kullanırız", "Sıralamaları, yerinizi ve ülke sıralamanızı göstermek için. Verilerinizi satmayız."], ["Saklama", "Veriler Google Firebase (Authentication ve Firestore) içinde saklanır."], ["Herkese açık veriler", "Kullanıcı adlarınız, ülkeniz ve puanlarınız sıralamada diğer kullanıcılara görünür. E-postanız gösterilmez."], ["Verileri silme", "Hesabınızı ve tüm verilerinizi istediğiniz zaman silebilirsiniz: Profil > Hesabı sil."], ["İletişim", "socialrank.support@gmail.com"]]}};
+var N = {en:"English",ru:"Русский",uz:"O'zbekcha",ar:"العربية",tr:"Türkçe"};
+function show(k){
+  document.documentElement.lang = k;
+  document.body.dir = (k === "ar") ? "rtl" : "ltr";
+  document.getElementById("t").textContent = T[k].title;
+  var c = document.getElementById("c"); c.innerHTML = "";
+  T[k].s.forEach(function(x){
+    var h = document.createElement("h2"); h.textContent = x[0]; c.appendChild(h);
+    var p = document.createElement("p"); p.textContent = x[1]; c.appendChild(p);
+  });
+  var b = document.getElementById("l").children;
+  for (var i = 0; i < b.length; i++) b[i].className = (b[i].getAttribute("data-k") === k) ? "on" : "";
+}
+Object.keys(N).forEach(function(k){
+  var b = document.createElement("button"); b.textContent = N[k]; b.setAttribute("data-k", k);
+  b.onclick = function(){ show(k); };
+  document.getElementById("l").appendChild(b);
+});
+show("en");
+</script></body></html>

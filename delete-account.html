@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOCIAL RANK - Delete account</title>
+<style>
+body{margin:0;background:#0a0618;color:#e8e6f5;font-family:Arial,sans-serif;line-height:1.6}
+.w{max-width:720px;margin:0 auto;padding:24px 18px}
+h1{color:#FFD700;font-size:26px}
+h2{color:#C4B5FD;font-size:18px;margin-top:26px}
+p{margin:6px 0}
+.l{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.l button{background:#1d1840;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:14px}
+.l button.on{background:#FFD700;color:#000;font-weight:bold}
+a{color:#FFD700}
+</style></head><body><div class="w">
+<div class="l" id="l"></div>
+<h1 id="t"></h1><div id="c"></div>
+<p style="margin-top:30px"><a href="privacy.html">Privacy Policy</a></p>
+</div>
+<script>
+var T = {"en": {"title": "Delete your account", "s": [["In the app", "Open SOCIAL RANK, go to Profile, then Delete account. Confirm, and enter your password if asked. Your account and all your data are deleted."], ["By email", "If you cannot access the app, email socialrank.support@gmail.com from your registered address with the subject Delete account. We will delete your data."], ["What is deleted", "Your account, social media usernames, country and points."]]}, "ru": {"title": "Удаление аккаунта", "s": [["В приложении", "Откройте SOCIAL RANK, зайдите в Профиль, затем Удалить аккаунт. Подтвердите и введите пароль, если потребуется. Аккаунт и все данные будут удалены."], ["По email", "Если нет доступа к приложению, напишите на socialrank.support@gmail.com с вашего адреса, тема: Удалить аккаунт. Мы удалим ваши данные."], ["Что удаляется", "Аккаунт, имена в соцсетях, страна и баллы."]]}, "uz": {"title": "Akkauntni o'chirish", "s": [["Ilovada", "SOCIAL RANK ni oching, Profil, keyin Akkauntni o'chirish. Tasdiqlang, so'ralsa parolni kiriting. Akkaunt va barcha ma'lumotlar o'chiriladi."], ["Email orqali", "Ilovaga kira olmasangiz, ro'yxatdan o'tgan emailingizdan socialrank.support@gmail.com ga mavzu: Akkauntni o'chirish bilan yozing. Ma'lumotlaringizni o'chiramiz."], ["Nima o'chiriladi", "Akkaunt, ijtimoiy tarmoq username'lari, davlat va ballar."]]}, "ar": {"title": "حذف الحساب", "s": [["داخل التطبيق", "افتح SOCIAL RANK ثم الملف الشخصي ثم حذف الحساب. أكد وأدخل كلمة المرور إذا طُلب. سيتم حذف حسابك وكل بياناتك."], ["عبر البريد", "إذا لم تستطع الدخول إلى التطبيق، راسل socialrank.support@gmail.com من بريدك المسجل بعنوان: حذف الحساب. سنحذف بياناتك."], ["ما الذي يُحذف", "الحساب وأسماء مواقع التواصل والدولة والنقاط."]]}, "tr": {"title": "Hesabı sil", "s": [["Uygulamada", "SOCIAL RANK'i açın, Profil, sonra Hesabı sil. Onaylayın, istenirse şifre girin. Hesabınız ve tüm verileriniz silinir."], ["E-posta ile", "Uygulamaya erişemiyorsanız kayıtlı adresinizden socialrank.support@gmail.com adresine konu: Hesabı sil ile yazın. Verilerinizi sileriz."], ["Neler silinir", "Hesap, sosyal medya kullanıcı adları, ülke ve puanlar."]]}};
+var N = {en:"English",ru:"Русский",uz:"O'zbekcha",ar:"العربية",tr:"Türkçe"};
+function show(k){
+  document.documentElement.lang = k;
+  document.body.dir = (k === "ar") ? "rtl" : "ltr";
+  document.getElementById("t").textContent = T[k].title;
+  var c = document.getElementById("c"); c.innerHTML = "";
+  T[k].s.forEach(function(x){
+    var h = document.createElement("h2"); h.textContent = x[0]; c.appendChild(h);
+    var p = document.createElement("p"); p.textContent = x[1]; c.appendChild(p);
+  });
+  var b = document.getElementById("l").children;
+  for (var i = 0; i < b.length; i++) b[i].className = (b[i].getAttribute("data-k") === k) ? "on" : "";
+}
+Object.keys(N).forEach(function(k){
+  var b = document.createElement("button"); b.textContent = N[k]; b.setAttribute("data-k", k);
+  b.onclick = function(){ show(k); };
+  document.getElementById("l").appendChild(b);
+});
+show("en");
+</script></body></html>
